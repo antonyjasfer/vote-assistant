@@ -1,0 +1,7 @@
+# VOTE — AI-Powered Election Process Education Assistant
+# https://github.com/YOUR_USERNAME/vote-assistant
+
+User-agent: *
+Allow: /
+
+Sitemap: /sitemap.xml

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>VOTE — AI-Powered Election Process Education Assistant</title>
+    <meta name="description" content="VOTE is an interactive, AI-powered assistant that educates citizens about the Indian democratic election process. Step-by-step guides, voter readiness checklist, quiz games, and Google Gemini AI-driven Q&A." />
+    <meta name="keywords" content="VOTE, Election, India, Democracy, ECI, Voter Registration, Polling, EVM, VVPAT, Google Gemini, AI Assistant, Firebase, Election Education" />
+    <meta name="author" content="VOTE Team" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="VOTE — AI Election Process Education Assistant" />
+    <meta property="og:description" content="Interactive guide to Indian democratic elections powered by Google Gemini AI. Learn voting, registration, and more." />
+    <meta property="og:type" content="website" />
+
+    <!-- Security: Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com;
+      connect-src 'self' https://generativelanguage.googleapis.com https://firebaseinstallations.googleapis.com https://firebase.googleapis.com https://www.googleapis.com https://www.google-analytics.com https://firebaseremoteconfig.googleapis.com https://firebaselogging-pa.googleapis.com https://region1.google-analytics.com https://translation.googleapis.com;
+      img-src 'self' data: https://maps.gstatic.com https://maps.googleapis.com https://www.googletagmanager.com;
+      frame-src https://www.google.com https://maps.google.com https://calendar.google.com;
+    " />
+
+    <!-- Security: Additional Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <!-- Favicon (SVG inline — zero asset weight) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>" />
+
+    <!-- Theme Color for mobile browsers -->
+    <meta name="theme-color" content="#0a1628" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "VOTE — Election Process Education Assistant",
+      "description": "AI-powered interactive guide to the Indian democratic election process",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+    }
+    </script>
+
+    <!-- Google Fonts: Inter + Outfit (premium typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Google Analytics 4 (gtag.js) -->
+    <!-- GA4 provides user behavior analytics, session tracking, and conversion measurement -->
+    <!-- @see https://developers.google.com/analytics/devguides/collection/gtagjs -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLACEHOLDER"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Configure GA4 with privacy-conscious defaults
+      gtag('config', 'G-PLACEHOLDER', {
+        send_page_view: true,
+        cookie_flags: 'SameSite=None;Secure',
+        anonymize_ip: true,
+      });
+    </script>
+  </head>
+  <body>
+    <!-- Skip Navigation Link (Accessibility — WCAG 2.1 AA) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+
+    <!-- Accessibility: Focus style for skip link -->
+    <style>
+      .skip-link {
+        position: absolute;
+        top: -100%;
+        left: 0;
+        padding: 12px 24px;
+        background: var(--color-accent, #f0c040);
+        color: var(--color-primary, #0a1628);
+        font-weight: 700;
+        font-family: 'Inter', sans-serif;
+        z-index: 10000;
+        text-decoration: none;
+        border-radius: 0 0 8px 0;
+        transition: top 0.2s;
+        font-size: 14px;
+      }
+      .skip-link:focus {
+        top: 0 !important;
+      }
+    </style>
+  </body>
+</html>

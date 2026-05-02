@@ -1,0 +1,13 @@
+{
+  "name": "VOTE — Election Process Education Assistant",
+  "short_name": "VOTE",
+  "description": "AI-powered interactive guide to the Indian democratic election process. Powered by Google Gemini.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
+  "icons": [],
+  "categories": ["education", "government"],
+  "lang": "en",
+  "dir": "ltr"
+}
