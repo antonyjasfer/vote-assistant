@@ -232,9 +232,8 @@ function App() {
     });
   }, []);
 
-  // --- Memoized values ---
-  const currentStep = useMemo(() => state.currentStep, [state.currentStep]);
-  const timeline = useMemo(() => state.timeline, [state.timeline]);
+  // --- Derived values from state ---
+  const { currentStep, timeline } = state;
 
   /**
    * Builds TTS text from the current step details.

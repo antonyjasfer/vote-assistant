@@ -48,7 +48,7 @@ function GoogleMapsEmbed({ query, title }) {
         />
       </div>
 
-      <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-dim)', marginTop: 'var(--space-2)' }}>
+      <p className="glass-card__footnote">
         📞 ECI Helpline: <strong>1950</strong> | Find your booth: <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" aria-label="Visit voters.eci.gov.in (opens in new tab)">voters.eci.gov.in</a>
       </p>
     </section>
@@ -62,4 +62,6 @@ GoogleMapsEmbed.propTypes = {
   title: PropTypes.string,
 };
 
-export default memo(GoogleMapsEmbed);
+const MemoizedGoogleMapsEmbed = memo(GoogleMapsEmbed);
+MemoizedGoogleMapsEmbed.displayName = 'GoogleMapsEmbed';
+export default MemoizedGoogleMapsEmbed;

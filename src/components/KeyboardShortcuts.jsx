@@ -143,4 +143,6 @@ KeyboardShortcuts.propTypes = {
   canGoBack: PropTypes.bool.isRequired,
 };
 
-export default memo(KeyboardShortcuts);
+const MemoizedKeyboardShortcuts = memo(KeyboardShortcuts);
+MemoizedKeyboardShortcuts.displayName = 'KeyboardShortcuts';
+export default MemoizedKeyboardShortcuts;

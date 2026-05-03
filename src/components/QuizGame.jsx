@@ -10,6 +10,13 @@ import PropTypes from 'prop-types';
 import { QUIZ_TIMER_SECONDS } from '../constants/index.js';
 
 /**
+ * Option letter labels for quiz answer display.
+ * Defined outside component to avoid re-creation on each render.
+ * @constant {string[]}
+ */
+const OPTION_LABELS = ['A', 'B', 'C', 'D'];
+
+/**
  * Interactive election knowledge quiz with gamification.
  * Tests users on Indian election process with instant feedback.
  *
@@ -28,15 +35,16 @@ function QuizGame({ engine, onAnswer }) {
 
   /**
    * Loads the next quiz question.
+   * Memoized to prevent unnecessary re-creation across renders.
    */
-  const loadNextQuestion = () => {
+  const loadNextQuestion = useCallback(() => {
     const q = engine.getQuizQuestion();
     setQuestion(q);
     setSelectedAnswer(null);
     setResult(null);
     setTimer(QUIZ_TIMER_SECONDS);
     setIsActive(true);
-  };
+  }, [engine]);
 
   /** Load first question */
   useEffect(() => {
@@ -86,7 +94,7 @@ function QuizGame({ engine, onAnswer }) {
     [engine, question, result, onAnswer]
   );
 
-  const optionLetters = ['A', 'B', 'C', 'D'];
+
 
   return (
     <section className="glass-card" aria-labelledby="quiz-heading">
@@ -140,10 +148,10 @@ function QuizGame({ engine, onAnswer }) {
                     disabled={result !== null}
                     role="radio"
                     aria-checked={selectedAnswer === index}
-                    aria-label={`Option ${optionLetters[index]}: ${option}`}
+                    aria-label={`Option ${OPTION_LABELS[index]}: ${option}`}
                     id={`quiz-option-${index}`}
                   >
-                    <span className="quiz__option-letter">{optionLetters[index]}</span>
+                    <span className="quiz__option-letter">{OPTION_LABELS[index]}</span>
                     {option}
                   </button>
                 );
@@ -187,4 +195,6 @@ QuizGame.propTypes = {
   onAnswer: PropTypes.func,
 };
 
-export default memo(QuizGame);
+const MemoizedQuizGame = memo(QuizGame);
+MemoizedQuizGame.displayName = 'QuizGame';
+export default MemoizedQuizGame;

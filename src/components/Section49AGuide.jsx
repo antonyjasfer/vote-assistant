@@ -238,4 +238,6 @@ Section49AGuide.propTypes = {
   onStepComplete: PropTypes.func,
 };
 
-export default memo(Section49AGuide);
+const MemoizedSection49AGuide = memo(Section49AGuide);
+MemoizedSection49AGuide.displayName = 'Section49AGuide';
+export default MemoizedSection49AGuide;

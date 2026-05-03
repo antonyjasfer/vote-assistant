@@ -203,4 +203,6 @@ TextToSpeech.propTypes = {
   lang: PropTypes.string,
 };
 
-export default memo(TextToSpeech);
+const MemoizedTextToSpeech = memo(TextToSpeech);
+MemoizedTextToSpeech.displayName = 'TextToSpeech';
+export default MemoizedTextToSpeech;

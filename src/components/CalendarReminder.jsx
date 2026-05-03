@@ -51,7 +51,7 @@ function CalendarReminder({ calendarService, onReminderAdded }) {
         <h2 className="glass-card__title" id="calendar-heading">Election Reminders</h2>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+      <div className="calendar-reminder__buttons">
         <button
           className="calendar-btn"
           onClick={handleRegistration}
@@ -80,7 +80,7 @@ function CalendarReminder({ calendarService, onReminderAdded }) {
         </button>
       </div>
 
-      <p style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-dim)', marginTop: 'var(--space-3)' }}>
+      <p className="glass-card__footnote">
         Opens Google Calendar in a new tab with pre-filled event details.
       </p>
     </section>
@@ -98,4 +98,6 @@ CalendarReminder.propTypes = {
   onReminderAdded: PropTypes.func,
 };
 
-export default memo(CalendarReminder);
+const MemoizedCalendarReminder = memo(CalendarReminder);
+MemoizedCalendarReminder.displayName = 'CalendarReminder';
+export default MemoizedCalendarReminder;

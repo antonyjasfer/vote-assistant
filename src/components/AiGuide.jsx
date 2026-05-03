@@ -9,6 +9,20 @@ import { useState, useRef, useCallback, useEffect, memo } from 'react';
 import PropTypes from 'prop-types';
 
 /**
+ * Formats message text with basic markdown-style rendering.
+ * Defined outside the component to avoid re-creation on each render.
+ *
+ * @param {string} text - Raw message text
+ * @returns {string} HTML-formatted text
+ */
+function formatMessage(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br />');
+}
+
+/**
  * AI-powered election education chatbot interface.
  * Sends user questions to GeminiService and displays responses.
  *
@@ -99,18 +113,7 @@ function AiGuide({ geminiService, engineState, onMessageSent }) {
     [handleSend]
   );
 
-  /**
-   * Formats message text with basic markdown rendering.
-   *
-   * @param {string} text - Raw message text
-   * @returns {string} HTML-formatted text
-   */
-  const formatMessage = (text) => {
-    return text
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      .replace(/\n/g, '<br />');
-  };
+
 
   return (
     <div className="glass-card glass-card--elevated ai-guide-container">
@@ -197,4 +200,6 @@ AiGuide.propTypes = {
   onMessageSent: PropTypes.func,
 };
 
-export default memo(AiGuide);
+const MemoizedAiGuide = memo(AiGuide);
+MemoizedAiGuide.displayName = 'AiGuide';
+export default MemoizedAiGuide;

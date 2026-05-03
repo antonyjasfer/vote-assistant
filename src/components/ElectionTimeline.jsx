@@ -79,4 +79,6 @@ ElectionTimeline.propTypes = {
   onPhaseClick: PropTypes.func.isRequired,
 };
 
-export default memo(ElectionTimeline);
+const MemoizedElectionTimeline = memo(ElectionTimeline);
+MemoizedElectionTimeline.displayName = 'ElectionTimeline';
+export default MemoizedElectionTimeline;

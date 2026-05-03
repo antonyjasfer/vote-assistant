@@ -147,4 +147,6 @@ ProcessSteps.propTypes = {
   onPrevious: PropTypes.func.isRequired,
 };
 
-export default memo(ProcessSteps);
+const MemoizedProcessSteps = memo(ProcessSteps);
+MemoizedProcessSteps.displayName = 'ProcessSteps';
+export default MemoizedProcessSteps;

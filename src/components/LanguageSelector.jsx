@@ -30,17 +30,7 @@ function LanguageSelector({ currentLang, onLanguageChange }) {
 
   return (
     <nav className="lang-selector" aria-label="Language selector">
-      <label htmlFor="language-select" className="sr-only" style={{
-        position: 'absolute',
-        width: '1px',
-        height: '1px',
-        padding: 0,
-        margin: '-1px',
-        overflow: 'hidden',
-        clip: 'rect(0, 0, 0, 0)',
-        whiteSpace: 'nowrap',
-        border: 0,
-      }}>
+      <label htmlFor="language-select" className="sr-only">
         Select language
       </label>
       <select
@@ -67,4 +57,6 @@ LanguageSelector.propTypes = {
   onLanguageChange: PropTypes.func.isRequired,
 };
 
-export default memo(LanguageSelector);
+const MemoizedLanguageSelector = memo(LanguageSelector);
+MemoizedLanguageSelector.displayName = 'LanguageSelector';
+export default MemoizedLanguageSelector;

@@ -122,4 +122,6 @@ VoterChecklist.propTypes = {
   onToggle: PropTypes.func.isRequired,
 };
 
-export default memo(VoterChecklist);
+const MemoizedVoterChecklist = memo(VoterChecklist);
+MemoizedVoterChecklist.displayName = 'VoterChecklist';
+export default MemoizedVoterChecklist;

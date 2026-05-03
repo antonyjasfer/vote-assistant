@@ -210,4 +210,6 @@ CvigilReporter.propTypes = {
   onViolationViewed: PropTypes.func,
 };
 
-export default memo(CvigilReporter);
+const MemoizedCvigilReporter = memo(CvigilReporter);
+MemoizedCvigilReporter.displayName = 'CvigilReporter';
+export default MemoizedCvigilReporter;

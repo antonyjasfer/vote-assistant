@@ -1,7 +1,7 @@
 {
   "name": "vote-assistant",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.1.0",
   "type": "module",
   "description": "AI-Powered Election Process Education Assistant — Interactive guide to Indian democratic elections powered by Google Gemini AI",
   "scripts": {
