@@ -8,6 +8,7 @@
  */
 
 import { useState, useCallback } from 'react';
+import Logger from '../utils/logger.js';
 
 /**
  * Custom hook for managing state persisted in localStorage.
@@ -34,7 +35,7 @@ export function useLocalStorage(key, initialValue) {
       const item = window.localStorage.getItem(key);
       return item !== null ? JSON.parse(item) : initialValue;
     } catch (error) {
-      console.warn(`[useLocalStorage] Failed to read "${key}":`, error.message);
+      Logger.warn(`[useLocalStorage] Failed to read "${key}":`, error.message);
       return initialValue;
     }
   });
@@ -55,7 +56,7 @@ export function useLocalStorage(key, initialValue) {
           window.localStorage.setItem(key, JSON.stringify(valueToStore));
         }
       } catch (error) {
-        console.warn(`[useLocalStorage] Failed to write "${key}":`, error.message);
+        Logger.warn(`[useLocalStorage] Failed to write "${key}":`, error.message);
       }
     },
     [key, storedValue]
@@ -71,7 +72,7 @@ export function useLocalStorage(key, initialValue) {
         window.localStorage.removeItem(key);
       }
     } catch (error) {
-      console.warn(`[useLocalStorage] Failed to clear "${key}":`, error.message);
+      Logger.warn(`[useLocalStorage] Failed to clear "${key}":`, error.message);
     }
   }, [key, initialValue]);
 

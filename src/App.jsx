@@ -96,14 +96,18 @@ function App() {
   const [locale, setLocale] = useState('en');
   const [activeTab, setActiveTab] = useState('steps'); // 'steps' | 'quiz' | 'section49a' | 'cvigil'
 
-  // --- Firebase Initialization ---
-  useEffect(() => {
+  // --- Firebase Initialization (mount only — services are module-level singletons) ---
+  const initFirebase = useCallback(() => {
     firebaseService.initialize().then(() => {
       analyticsService.track(ANALYTICS_EVENTS.APP_LOADED, {
         election_type: state.electionType,
       });
     });
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [state.electionType]);
+
+  useEffect(() => {
+    initFirebase();
+  }, [initFirebase]);
 
   // ==========================================================================
   // EVENT HANDLERS

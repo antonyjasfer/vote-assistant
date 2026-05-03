@@ -8,6 +8,7 @@
  */
 
 import { REMOTE_CONFIG_DEFAULTS, ANALYTICS_EVENTS } from '../constants/index.js';
+import Logger from '../utils/logger.js';
 
 // =============================================================================
 // FIREBASE SERVICE
@@ -63,7 +64,7 @@ class FirebaseService {
    * @example
    * const service = new FirebaseService();
    * const isLive = await service.initialize();
-   * console.log(isLive ? 'Firebase active' : 'Demo mode');
+   * // isLive => true (Firebase active) or false (Demo mode)
    */
   async initialize() {
     if (this._initialized) return !this._isDemoMode;
@@ -71,7 +72,7 @@ class FirebaseService {
     const apiKey = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_FIREBASE_API_KEY) || '';
 
     if (!apiKey || apiKey === 'your_firebase_api_key_here') {
-      console.info('[FirebaseService] No API key found. Running in demo mode.');
+      Logger.info('[FirebaseService] No API key found. Running in demo mode.');
       this._isDemoMode = true;
       this._initialized = true;
       return false;
@@ -101,7 +102,7 @@ class FirebaseService {
         this._analytics = getAnalytics(this._app);
         this._logEvent = logEvent;
       } catch (e) {
-        console.warn('[FirebaseService] Analytics init failed:', e.message);
+        Logger.warn('[FirebaseService] Analytics init failed:', e.message);
       }
 
       // Performance Monitoring
@@ -109,7 +110,7 @@ class FirebaseService {
         this._performance = getPerformance(this._app);
         this._traceFactory = trace;
       } catch (e) {
-        console.warn('[FirebaseService] Performance init failed:', e.message);
+        Logger.warn('[FirebaseService] Performance init failed:', e.message);
       }
 
       // Remote Config
@@ -124,15 +125,15 @@ class FirebaseService {
         await fetchAndActivate(this._remoteConfig);
         this._loadConfigValues();
       } catch (e) {
-        console.warn('[FirebaseService] Remote Config init failed:', e.message);
+        Logger.warn('[FirebaseService] Remote Config init failed:', e.message);
       }
 
       this._isDemoMode = false;
       this._initialized = true;
-      console.info('[FirebaseService] Initialized with live Firebase services.');
+      Logger.info('[FirebaseService] Initialized with live Firebase services.');
       return true;
     } catch (error) {
-      console.error('[FirebaseService] Initialization failed:', error.message);
+      Logger.error('[FirebaseService] Initialization failed:', error.message);
       this._isDemoMode = true;
       this._initialized = true;
       return false;
@@ -185,7 +186,7 @@ class FirebaseService {
         timestamp: Date.now(),
       });
     } catch (error) {
-      console.warn('[FirebaseService] trackEvent failed:', error.message);
+      Logger.warn('[FirebaseService] trackEvent failed:', error.message);
     }
   }
 
@@ -219,7 +220,7 @@ class FirebaseService {
       this._activeTraces.set(traceName, traceInstance);
       return true;
     } catch (error) {
-      console.warn('[FirebaseService] startTrace failed:', error.message);
+      Logger.warn('[FirebaseService] startTrace failed:', error.message);
       return false;
     }
   }
@@ -244,7 +245,7 @@ class FirebaseService {
       this._activeTraces.delete(traceName);
       return true;
     } catch (error) {
-      console.warn('[FirebaseService] stopTrace failed:', error.message);
+      Logger.warn('[FirebaseService] stopTrace failed:', error.message);
       return false;
     }
   }
@@ -299,7 +300,7 @@ class FirebaseService {
         }
       }
     } catch (error) {
-      console.warn('[FirebaseService] Config loading failed, using defaults:', error.message);
+      Logger.warn('[FirebaseService] Config loading failed, using defaults:', error.message);
     }
   }
 }

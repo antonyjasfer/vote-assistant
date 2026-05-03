@@ -60,7 +60,7 @@ export function formatDate(date, locale = 'en-IN') {
       month: 'long',
       day: 'numeric',
     });
-  } catch {
+  } catch (_error) {
     return 'Invalid Date';
   }
 }

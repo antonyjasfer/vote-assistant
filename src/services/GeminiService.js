@@ -17,6 +17,7 @@ import {
   RATE_LIMIT_MS,
 } from '../constants/index.js';
 import { sanitizeInput } from '../utils/sanitizers.js';
+import Logger from '../utils/logger.js';
 
 // =============================================================================
 // GEMINI SERVICE
@@ -60,7 +61,7 @@ class GeminiService {
           model: 'gemini-2.0-flash',
         });
       } catch (error) {
-        console.warn('[GeminiService] Failed to initialize Gemini API, using mock mode:', error.message);
+        Logger.warn('[GeminiService] Failed to initialize Gemini API, using mock mode:', error.message);
         this._isMockMode = true;
       }
     }
@@ -101,7 +102,7 @@ class GeminiService {
    *
    * @example
    * const response = await service.ask('How do I register?', engine.getState());
-   * console.log(response); // '📝 Voter Registration Guide:...'
+   * // response => '📝 Voter Registration Guide:...'
    */
   async ask(rawInput, engineState) {
     const input = sanitizeInput(rawInput);
@@ -135,7 +136,7 @@ class GeminiService {
 
       return text || MOCK_RESPONSES.default;
     } catch (error) {
-      console.error('[GeminiService] API error:', error.message);
+      Logger.error('[GeminiService] API error:', error.message);
       return this._getMockResponse(input);
     }
   }

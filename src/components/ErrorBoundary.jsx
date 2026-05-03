@@ -8,6 +8,7 @@
 
 import { Component } from 'react';
 import PropTypes from 'prop-types';
+import Logger from '../utils/logger.js';
 
 /**
  * React Error Boundary component.
@@ -42,11 +43,9 @@ class ErrorBoundary extends Component {
    * @param {Object} errorInfo - React error info with componentStack
    */
   componentDidCatch(error, errorInfo) {
-    // Never expose stack traces to end users
-    if (import.meta.env?.DEV) {
-      console.error('[ErrorBoundary] Caught error:', error);
-      console.error('[ErrorBoundary] Component stack:', errorInfo?.componentStack);
-    }
+    // Logger gates output to development mode only
+    Logger.error('[ErrorBoundary] Caught error:', error);
+    Logger.error('[ErrorBoundary] Component stack:', errorInfo?.componentStack);
   }
 
   /**

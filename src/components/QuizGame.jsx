@@ -49,7 +49,7 @@ function QuizGame({ engine, onAnswer }) {
   /** Load first question */
   useEffect(() => {
     loadNextQuestion();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [loadNextQuestion]);
 
   /** Timer countdown */
   useEffect(() => {

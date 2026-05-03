@@ -98,10 +98,10 @@ import {
  * @example
  * const engine = new ElectionEngine('LOK_SABHA');
  * const state = engine.getState();
- * console.log(state.currentPhase); // 'PRE_ELECTION'
+ * // state.currentPhase => 'PRE_ELECTION'
  *
  * engine.advancePhase();
- * console.log(engine.getState().currentPhase); // 'VOTER_REGISTRATION'
+ * // engine.getState().currentPhase => // 'VOTER_REGISTRATION'
  */
 class ElectionEngine {
   /**
@@ -162,8 +162,8 @@ class ElectionEngine {
    *
    * @example
    * const state = engine.getState();
-   * console.log(state.currentPhase); // 'PRE_ELECTION'
-   * console.log(state.progressPercent); // 14.28
+   * // state.currentPhase => 'PRE_ELECTION'
+   * // state.progressPercent => 14.28
    */
   getState() {
     const currentPhase = PHASES[this._phaseIndex];
@@ -227,7 +227,7 @@ class ElectionEngine {
    *
    * @example
    * engine.advancePhase();
-   * console.log(engine.getState().currentPhase); // 'VOTER_REGISTRATION'
+   * // engine.getState().currentPhase => // 'VOTER_REGISTRATION'
    */
   advancePhase() {
     if (this._phaseIndex >= TOTAL_PHASES - 1) {
@@ -249,7 +249,7 @@ class ElectionEngine {
    * @example
    * engine.goToPhase('CAMPAIGN_PERIOD');
    * engine.previousPhase();
-   * console.log(engine.getState().currentPhase); // 'VOTER_REGISTRATION'
+   * // engine.getState().currentPhase => // 'VOTER_REGISTRATION'
    */
   previousPhase() {
     if (this._phaseIndex <= 0) {
@@ -271,7 +271,7 @@ class ElectionEngine {
    *
    * @example
    * engine.goToPhase('POLLING_DAY');
-   * console.log(engine.getState().phaseIndex); // 3
+   * // engine.getState().phaseIndex => // 3
    */
   goToPhase(phaseId) {
     const targetIndex = PHASES.findIndex((p) => p.id === phaseId);
@@ -295,8 +295,8 @@ class ElectionEngine {
    *
    * @example
    * const step = engine.getCurrentStepDetails();
-   * console.log(step.name); // 'Pre-Election Preparation'
-   * console.log(step.documents); // []
+   * // step.name => 'Pre-Election Preparation'
+   * // step.documents => []
    */
   getCurrentStepDetails() {
     return structuredClone(this._buildStepDetails(PHASES[this._phaseIndex]));
@@ -309,8 +309,8 @@ class ElectionEngine {
    *
    * @example
    * const timeline = engine.getTimelineSnapshot();
-   * console.log(timeline[0].isActive); // true
-   * console.log(timeline[0].isComplete); // true
+   * // timeline[0].isActive => true
+   * // timeline[0].isComplete => true
    */
   getTimelineSnapshot() {
     return structuredClone(this._buildTimeline());
@@ -330,7 +330,7 @@ class ElectionEngine {
    * @example
    * engine.toggleChecklistItem('check_enrollment');
    * const state = engine.getState();
-   * console.log(state.checklist[0].completed); // true
+   * // state.checklist[0].completed => true
    */
   toggleChecklistItem(itemId) {
     const item = this._checklist.find((i) => i.id === itemId);
@@ -352,9 +352,9 @@ class ElectionEngine {
    * @returns {number} Percentage of checklist items completed (0–100)
    *
    * @example
-   * console.log(engine.calculateVoterReadiness()); // 0
+   * // engine.calculateVoterReadiness() => // 0
    * engine.toggleChecklistItem('check_enrollment');
-   * console.log(engine.calculateVoterReadiness()); // 8 (1/12 ≈ 8.33 → 8)
+   * // engine.calculateVoterReadiness() => // 8 (1/12 ≈ 8.33 → 8)
    */
   calculateVoterReadiness() {
     const total = this._checklist.length;
@@ -371,7 +371,7 @@ class ElectionEngine {
    *
    * @example
    * const grouped = engine.getChecklistByCategory();
-   * console.log(grouped['Registration'].length); // 3
+   * // grouped['Registration'].length => 3
    */
   getChecklistByCategory() {
     const grouped = {};
@@ -391,7 +391,7 @@ class ElectionEngine {
    *
    * @example
    * engine.setAllChecklistItems(true);
-   * console.log(engine.calculateVoterReadiness()); // 100
+   * // engine.calculateVoterReadiness() => // 100
    */
   setAllChecklistItems(completed) {
     for (const item of this._checklist) {
@@ -413,8 +413,8 @@ class ElectionEngine {
    *
    * @example
    * const question = engine.getQuizQuestion();
-   * console.log(question.question); // 'What is the minimum age...'
-   * console.log(question.options.length); // 4
+   * // question.question => 'What is the minimum age...'
+   * // question.options.length => 4
    */
   getQuizQuestion(difficulty) {
     const currentPhaseId = PHASES[this._phaseIndex].id;
@@ -464,8 +464,8 @@ class ElectionEngine {
    * @example
    * const question = engine.getQuizQuestion();
    * const result = engine.validateAnswer(question.id, 1);
-   * console.log(result.isCorrect); // true or false
-   * console.log(result.explanation); // 'Article 326...'
+   * // result.isCorrect => true or false
+   * // result.explanation => 'Article 326...'
    */
   validateAnswer(questionId, selectedAnswer) {
     const question = QUIZ_QUESTIONS.find((q) => q.id === questionId);
@@ -549,7 +549,7 @@ class ElectionEngine {
    *
    * @example
    * const stats = engine.getElectionStats();
-   * console.log(stats.totalRegisteredVoters); // 968000000
+   * // stats.totalRegisteredVoters => 968000000
    */
   getElectionStats() {
     return structuredClone(this._buildStats());
@@ -621,8 +621,8 @@ class ElectionEngine {
    * engine.advancePhase();
    * engine.toggleChecklistItem('check_enrollment');
    * engine.reset();
-   * console.log(engine.getState().phaseIndex); // 0
-   * console.log(engine.calculateVoterReadiness()); // 0
+   * // engine.getState().phaseIndex => // 0
+   * // engine.calculateVoterReadiness() => // 0
    */
   reset() {
     this._phaseIndex = 0;

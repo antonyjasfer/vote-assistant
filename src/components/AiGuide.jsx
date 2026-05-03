@@ -84,7 +84,7 @@ function AiGuide({ geminiService, engineState, onMessageSent }) {
       if (onMessageSent) {
         onMessageSent(trimmed, geminiService.isMockMode());
       }
-    } catch {
+    } catch (_error) {
       const errorMsg = {
         id: `error-${Date.now()}`,
         role: 'ai',

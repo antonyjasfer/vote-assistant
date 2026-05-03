@@ -18,7 +18,7 @@ import { useState, useCallback, useMemo } from 'react';
  *
  * @example
  * const { state, advance, goTo, previous } = useElectionPhase(engine);
- * console.log(state.currentPhase); // 'PRE_ELECTION'
+ * // state.currentPhase => 'PRE_ELECTION'
  */
 export function useElectionPhase(engine) {
   const [state, setState] = useState(() => engine.getState());
@@ -32,7 +32,7 @@ export function useElectionPhase(engine) {
       const newState = engine.advancePhase();
       setState(newState);
       return newState;
-    } catch {
+    } catch (_error) {
       return state;
     }
   }, [engine, state]);
@@ -46,7 +46,7 @@ export function useElectionPhase(engine) {
       const newState = engine.previousPhase();
       setState(newState);
       return newState;
-    } catch {
+    } catch (_error) {
       return state;
     }
   }, [engine, state]);
@@ -62,7 +62,7 @@ export function useElectionPhase(engine) {
         const newState = engine.goToPhase(phaseId);
         setState(newState);
         return newState;
-      } catch {
+      } catch (_error) {
         return state;
       }
     },

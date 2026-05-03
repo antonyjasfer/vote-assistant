@@ -23,7 +23,7 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_', caughtErrorsIgnorePattern: '^_' }],
       'react-hooks/set-state-in-effect': 'off',
       'prefer-const': 'error',
       'no-var': 'error',
@@ -31,6 +31,7 @@ export default defineConfig([
       'curly': ['error', 'multi-line'],
       'no-shadow': 'warn',
       'no-duplicate-imports': 'error',
+      'no-console': 'warn',
     },
   },
 ]);

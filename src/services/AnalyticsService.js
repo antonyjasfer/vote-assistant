@@ -166,7 +166,7 @@ class AnalyticsService {
       if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
         window.gtag('event', eventName, params);
       }
-    } catch {
+    } catch (_error) {
       // Silently fail — analytics should never break the app
     }
   }
@@ -183,7 +183,7 @@ class AnalyticsService {
       if (this._firebase) {
         this._firebase.trackEvent(eventName, params);
       }
-    } catch {
+    } catch (_error) {
       // Silently fail
     }
   }
