@@ -64,7 +64,8 @@ Strict CSP headers are configured in `index.html`:
 
 | Version | Supported |
 |---------|-----------|
-| 1.x.x   | ✅ Active |
+| 2.x.x   | ✅ Active |
+| 1.x.x   | ⚠️ Security fixes only |
 
 ## Third-Party Services
 

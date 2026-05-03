@@ -5,23 +5,17 @@ Thank you for your interest in contributing! Here's how to get started.
 ## Development Setup
 
 ```bash
-# Clone the repository
 git clone https://github.com/YOUR_USERNAME/vote-assistant.git
 cd vote-assistant
 
-# Install dependencies
 npm install
 
-# Copy environment template
 cp .env.example .env
 
-# Start development server
 npm run dev
 
-# Run tests
 npm run test
 
-# Run linter
 npm run lint
 ```
 
